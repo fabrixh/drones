@@ -8,9 +8,10 @@ const alLlegar=(el,f)=>{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIn
 const mandos=(caja,v,marco=caja)=>{
   const d=document.createElement("div");d.className="mandos encima";
   const b=(i,t,f)=>{const x=document.createElement("button");x.type="button";x.setAttribute("aria-label",t);x.title=t;x.innerHTML=`<svg><use href="#${i}"/></svg>`;x.onclick=f;d.append(x);return x};
-  b("mas","Acercar",()=>v.acercar(.8));b("menos","Alejar",()=>v.acercar(1.25));
+  const bm=b("mas","Acercar",()=>v.acercar(.72,true)),bn=b("menos","Alejar",()=>v.acercar(1.39,true));
+  v.op.alAcercar=(mas,menos)=>{bm.setAttribute("aria-disabled",!mas);bn.setAttribute("aria-disabled",!menos)};
   const g=b("grande","Ver en pantalla completa",()=>llenar(!marco.classList.contains("llena")));
-  const llenar=si=>{marco.classList.toggle("llena",si);v.libre=si;document.body.classList.toggle("fijo",si);const t=si?"Salir de pantalla completa":"Ver en pantalla completa";g.title=t;g.setAttribute("aria-label",t)};
+  const llenar=si=>{marco.classList.toggle("llena",si);v.libre=si;document.body.classList.toggle("fijo",si);const t=si?"Salir de pantalla completa":"Ver en pantalla completa";g.querySelector("use").setAttribute("href",si?"#cerrar":"#grande");g.title=t;g.setAttribute("aria-label",t)};
   addEventListener("keydown",e=>{if(e.key==="Escape"&&marco.classList.contains("llena"))llenar(false)});
   caja.append(d);
 };
@@ -61,7 +62,7 @@ const mandos=(caja,v,marco=caja)=>{
   const w=$("#l-wa");w.href=wa("Hola, vi el loteo de muestra y quiero algo así para mi loteo.");w.target="_blank";w.rel="noopener";
   elegir(20);
   alLlegar(caja,()=>{
-    v=new Visor(caja,{guardar:location.hash==="#captura",camara:{yaw:innerWidth>820?181:171,pitch:innerWidth>820?-21:-22},alMedir:x=>x.c.R=x.base(),alPintar:x=>{v=x;pintar()},alTocar:t=>{const g=t.closest?.("g[data-n]");if(g)elegir(+g.dataset.n)}});
+    v=new Visor(caja,{guardar:location.hash==="#captura",camara:{yaw:innerWidth>820?170:171,pitch:innerWidth>820?-21:-22},alMedir:x=>{x.c.R=x.base();x.c.ox=innerWidth>820?-x.w*.16:0},alPintar:x=>{v=x;pintar()},alTocar:t=>{const g=t.closest?.("g[data-n]");if(g)elegir(+g.dataset.n)}});
     if(v.ok){mandos(caja,v,caja.parentElement);v.cargar("estacion")}
   });
 }

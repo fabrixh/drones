@@ -82,6 +82,7 @@ window.Visor=class{
       c.yaw+=this.vel[0]*dt;c.pitch+=this.vel[1]*dt;this.vel=this.vel.map(v=>v*Math.exp(-dt*4));
       if(Math.hypot(...this.vel)<.6)this.vel=null;sigue=true;
     }else if(this.giro&&!this.drag&&!quieto){c.yaw+=this.giro*dt;sigue=true}
+    if(this.zt){const q=Math.log(this.zt/this.zoom);if(Math.abs(q)<.004){this.zoom=this.zt;this.zt=0}else{this.zoom*=Math.exp(q*(1-Math.exp(-dt*11)));sigue=true}}
     this.pintar();
     if((sigue||this.drag)&&this.visible&&!document.hidden)this.pedir();else this.t0=0;
   }
@@ -99,11 +100,17 @@ window.Visor=class{
     if(!this.ok)return;const c=this.c;
     if(!c.d&&this.zoom!==1){c.R*=this.zoom;this.zoom=1}
     if("yaw" in a){a={...a};a.yaw=c.yaw+((a.yaw-c.yaw+540)%360+360)%360-180}
-    this.vel=null;
+    this.vel=null;this.zt=0;this.op.alAcercar?.(true,true);
     if(quieto){Object.assign(c,a);fin?.();this.pintar();return}
     this.va={de:{...c},a,dur,t:0,fin};this.pedir();
   }
-  acercar(f){if(this.c.d)return;const b=this.c.R;this.zoom=Math.max(.3/b,Math.min(1.1/b,this.zoom*f));this.pintar()}
+  /* límites de acercamiento: .2 es muy cerca, 1.1 es bien abierto */
+  limite(z){const b=this.c.R;return Math.max(.2/b,Math.min(1.1/b,z))}
+  acercar(f,lento){
+    if(this.c.d||!this.ok)return;const z=this.limite((this.zt||this.zoom)*f);
+    if(lento&&!quieto){this.zt=z;this.pedir()}else{this.zt=0;this.zoom=z;this.pintar()}
+    this.op.alAcercar?.(this.limite(z*.97)<z*.99,this.limite(z*1.03)>z*1.01);
+  }
   /* dirección (x,y,z) del mundo a píxeles de la caja; null si queda detrás */
   punto(x,y,z){
     const c=this.c,a=rad(c.yaw),p=rad(c.pitch),X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a);

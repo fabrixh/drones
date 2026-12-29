@@ -82,6 +82,8 @@ nav .ancho{display:flex;align-items:center;gap:26px;height:62px}
 .ficha .boton{white-space:normal;padding-inline:14px;font-size:17px}
 .pasar{display:flex;align-items:center;justify-content:space-between;font-size:15px;color:var(--suave);text-align:center}
 .pasar button,.mandos button{width:44px;height:44px;display:grid;place-items:center;border:1.5px solid var(--linea);background:#fff;border-radius:10px;color:var(--tinta)}
+.mandos button[aria-disabled=true]{opacity:.55}
+.mandos button[aria-disabled=true] svg{opacity:.4}
 .pasar button:hover,.mandos button:hover{border-color:var(--tinta)}
 .pasar svg,.mandos svg{width:22px;height:22px}
 .tilde{display:flex;align-items:center;gap:10px;min-height:32px;font-size:16px;cursor:pointer}
