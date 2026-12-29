@@ -3,6 +3,28 @@ const $=s=>document.querySelector(s),TEL="5493804985423";
 const wa=t=>`https://wa.me/${TEL}?text=${encodeURIComponent(t)}`;
 document.querySelectorAll("a[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
 
+/* menú en celular y tablet vertical */
+{
+  const b=$("#abrir-menu"),m=$("#menu"),pon=si=>{m.classList.toggle("abierto",si);b.setAttribute("aria-expanded",si);b.setAttribute("aria-label",si?"Cerrar menú":"Abrir menú")};
+  b.onclick=()=>pon(!m.classList.contains("abierto"));
+  m.addEventListener("click",e=>{if(e.target.closest("a"))pon(false)});
+  addEventListener("pointerdown",e=>{if(!e.target.closest("nav"))pon(false)});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&m.classList.contains("abierto")){pon(false);b.focus()}});
+}
+
+/* Brújula. NORTE es el rumbo real del centro de cada panorámica, en grados desde el norte.
+   Sale de comparar el perfil de las montañas de la foto con un modelo de elevación (SRTM) visto
+   desde el GPS del dron; en las dos fotos que guardan el rumbo del dron coincide con error de 1°. */
+const NORTE={cerro:199,olivares:90,estacion:186};
+const brujula=(caja,alNorte)=>{
+  const b=document.createElement("button");b.type="button";b.className="brujula encima";b.title="Mirar al norte";
+  b.innerHTML=`<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48" fill="#1D2B36" fill-opacity=".9"/><g class="rosa">${Array.from({length:24},(_,i)=>`<path d="M0 -44V${i%6?-39:-36}" transform="rotate(${i*15})" stroke="#fff" stroke-opacity="${i%6?.45:.9}" stroke-width="2"/>`).join("")}<path d="M0 -19L6.5 0H-6.5Z" fill="#E8C21A"/><path d="M0 19L6.5 0H-6.5Z" fill="#fff"/>${["N","E","S","O"].map((l,i)=>`<g transform="rotate(${i*90}) translate(0 -27)"><text text-anchor="middle" dominant-baseline="central" fill="${i?"#fff":"#E8C21A"}">${l}</text></g>`).join("")}</g><path d="M0 -50L6 -41H-6Z" fill="#E8C21A" stroke="#1D2B36" stroke-width="1.5"/></svg>`;
+  b.onclick=alNorte;caja.append(b);
+  const r=b.querySelector(".rosa"),t=[...r.querySelectorAll("text")],P=["norte","noreste","este","sureste","sur","suroeste","oeste","noroeste"];
+  return h=>{h=((h%360)+360)%360;r.setAttribute("transform",`rotate(${(-h).toFixed(1)})`);t.forEach((x,i)=>x.setAttribute("transform",`rotate(${(h-i*90).toFixed(1)})`));b.setAttribute("aria-label",`Brújula: mirando al ${P[Math.round(h/45)%8]}. Tocar para mirar al norte`)};
+};
+const conBrujula=(caja,v)=>{const pon=brujula(caja,()=>v.ir({yaw:-NORTE[v.escena]},1.4)),antes=v.op.alPintar;v.op.alPintar=x=>{antes?.(x);pon(x.c.yaw+NORTE[x.escena])}};
+
 /* carga cada visor recién cuando se acerca a la pantalla */
 const alLlegar=(el,f)=>{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();f()}},{rootMargin:"500px"});o.observe(el)};
 const mandos=(caja,v,marco=caja)=>{
@@ -24,7 +46,7 @@ const mandos=(caja,v,marco=caja)=>{
   const v=new Visor(caja,{camara:{yaw:150,pitch:-90,d:1,R:3},giro:5,guardar:location.hash==="#captura",alMedir:v=>{if(!adentro&&!v.va)Object.assign(v.c,planeta(v));else if(adentro&&!v.va)v.c.R=v.base()}});
   if(location.hash==="#captura")window.V1=v;
   if(v.ok){
-    v.cargar("estacion",false);
+    conBrujula(caja,v);v.cargar("estacion",false);
     const e=$("#entrar"),s=$("#salir");
     const entrar=()=>{if(adentro)return;adentro=true;v.giro=0;v.libre=false;caja.classList.add("adentro");v.cargar("estacion",true);
       v.ir({yaw:-118,pitch:-13,R:v.base(),d:0,ox:0,oy:0},2.6,()=>{v.giro=2;s.hidden=false;s.focus({preventScroll:true})})};
@@ -63,7 +85,7 @@ const mandos=(caja,v,marco=caja)=>{
   elegir(20);
   alLlegar(caja,()=>{
     v=new Visor(caja,{guardar:location.hash==="#captura",camara:{yaw:innerWidth>820?170:171,pitch:innerWidth>820?-21:-22},alMedir:x=>{x.c.R=x.base();x.c.ox=innerWidth>820?-x.w*.16:0},alPintar:x=>{v=x;pintar()},alTocar:t=>{const g=t.closest?.("g[data-n]");if(g)elegir(+g.dataset.n)}});
-    if(v.ok){mandos(caja,v,caja.parentElement);v.cargar("estacion")}
+    if(v.ok){mandos(caja,v,caja.parentElement);conBrujula(caja,v);v.cargar("estacion")}
   });
 }
 
@@ -80,7 +102,7 @@ const mandos=(caja,v,marco=caja)=>{
     v.ir({yaw,pitch,R:v.base()},1.8,()=>{v.giro=1.2;v.pedir()});await c;
   };
   bs.forEach((b,i)=>b.onclick=()=>{ver(i);const r=caja.getBoundingClientRect();if(r.top<62||r.top>innerHeight*.6)caja.scrollIntoView({block:"center"})});
-  alLlegar(caja,()=>{v=new Visor(caja,{guardar:location.hash==="#captura",camara:{yaw:34,pitch:-9},alMedir:x=>{if(!x.va)x.c.R=x.base()}});if(v.ok)mandos(caja,v);ver(0);if(location.hash==="#captura")window.V3=v});
+  alLlegar(caja,()=>{v=new Visor(caja,{guardar:location.hash==="#captura",camara:{yaw:34,pitch:-9},alMedir:x=>{if(!x.va)x.c.R=x.base()}});if(v.ok){mandos(caja,v);conBrujula(caja,v)}ver(0);if(location.hash==="#captura")window.V3=v});
 }
 
 /* ---------- informes: foto, relieve y modelo 3D ---------- */
@@ -99,7 +121,12 @@ const mandos=(caja,v,marco=caja)=>{
       caja.append(gl.domElement);
       const o=new OrbitControls(cam,gl.domElement);o.target.set(0,2,0);o.maxPolarAngle=Math.PI*.47;o.minDistance=20;o.maxDistance=260;o.enableZoom=matchMedia("(pointer:coarse)").matches;o.enablePan=false;
       pinta=()=>{const w=caja.clientWidth,h=caja.clientHeight;if(!w)return;gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();gl.render(s,cam)};
-      o.addEventListener("change",()=>gl.render(s,cam));new ResizeObserver(()=>pinta()).observe(caja);o.update();pinta();av.textContent="";caja.dataset.listo=1;
+      /* el modelo está en UTM: x es el este y -z el norte (el norte de cuadrícula difiere 1° del geográfico) */
+      const rumbo=()=>Math.atan2(o.target.x-cam.position.x,cam.position.z-o.target.z)*180/Math.PI;
+      const marca=brujula(caja,()=>{const x=cam.position.x-o.target.x,z=cam.position.z-o.target.z,r=Math.hypot(x,z),a0=Math.atan2(x,z),t0=performance.now(),d=matchMedia("(prefers-reduced-motion: reduce)").matches?1:900;
+        const paso=t=>{const k=Math.max(0,Math.min(1,(t-t0)/d)),a=a0*(1-k*k*(3-2*k));cam.position.x=o.target.x+Math.sin(a)*r;cam.position.z=o.target.z+Math.cos(a)*r;o.update();if(k<1)requestAnimationFrame(paso)};requestAnimationFrame(paso)});
+      const antes=pinta;pinta=()=>{antes();marca(rumbo())};
+      o.addEventListener("change",()=>{gl.render(s,cam);marca(rumbo())});new ResizeObserver(()=>pinta()).observe(caja);o.update();pinta();av.textContent="";caja.dataset.listo=1;
     }catch(e){console.error(e);gl?.dispose();pedido=false;av.textContent="No se pudo cargar el modelo 3D. Probá de nuevo tocando el botón."}
   };
   const ver=d3=>{c.hidden=d3;caja.hidden=!d3;bm.setAttribute("aria-pressed",!d3);b3.setAttribute("aria-pressed",d3);pie.textContent=d3?"Arrastrá para girarlo. Los árboles y algunos techos se ven derretidos porque el relieve es preliminar.":txt;if(d3)pedido?pinta():modelo()};

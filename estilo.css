@@ -85,6 +85,12 @@ nav .ancho{display:flex;align-items:center;gap:26px;height:62px}
 .mandos button[aria-disabled=true]{opacity:.55}
 .mandos button[aria-disabled=true] svg{opacity:.4}
 .pasar button:hover,.mandos button:hover{border-color:var(--tinta)}
+.brujula{position:absolute;right:16px;top:16px;z-index:4;width:76px;height:76px;padding:0;border:0;border-radius:50%;background:none;filter:drop-shadow(0 3px 8px rgba(20,30,38,.35))}
+.brujula svg{width:100%;height:100%;overflow:visible}
+.brujula text{font-size:15px;font-weight:800;font-family:Archivo,sans-serif}
+.brujula:hover circle{fill-opacity:1}
+.escena:not(.adentro) .brujula{display:none}
+@media (min-width:821px){#visor-lotes .brujula{right:auto;left:76px}}
 .pasar svg,.mandos svg{width:22px;height:22px}
 .tilde{display:flex;align-items:center;gap:10px;min-height:32px;font-size:16px;cursor:pointer}
 .tilde input{width:22px;height:22px;accent-color:var(--tinta);margin:0}
@@ -179,7 +185,19 @@ footer .ancho{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-bet
 footer b{color:#fff;font-stretch:115%}
 
 @media (max-width:1000px){.mesa{grid-template-columns:1fr}.ejemplo dl{grid-template-columns:repeat(2,minmax(0,1fr))}.titulo{grid-template-columns:1fr}.pase{grid-template-columns:1fr}.pase .visor{order:-1;min-height:0;height:min(62vh,520px)}.dudas{grid-template-columns:1fr}.ruta{grid-template-columns:repeat(2,1fr);row-gap:36px}.ruta li:nth-child(2)::after{display:none}}
-@media (max-width:940px){.enlaces{display:none}nav .boton{margin-left:auto}}
+.abrir-menu{display:none;flex:none;width:44px;height:44px;place-items:center;border:1.5px solid var(--tinta);border-radius:10px;background:none;padding:0}
+.abrir-menu svg{width:24px;height:24px}
+.abrir-menu .cruz,.abrir-menu[aria-expanded=true] .ham{display:none}
+.abrir-menu[aria-expanded=true] .cruz{display:inline}
+@media (max-width:940px){
+  nav .boton{margin-left:auto}
+  nav .ancho{gap:12px}
+  .abrir-menu{display:grid}
+  .enlaces{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--papel);border-bottom:1.5px solid var(--tinta);padding:6px max(5vw,18px) 14px;box-shadow:0 16px 30px rgba(20,30,38,.18)}
+  .enlaces.abierto{display:flex}
+  .enlaces a{font-size:20px;font-weight:700;font-stretch:112%;padding:14px 0;border-bottom:1.5px solid var(--linea)}
+  .enlaces a:last-child{border-bottom:0}
+}
 @media (max-width:820px){
   body{font-size:16px}
   nav .ancho{gap:12px}
@@ -212,4 +230,5 @@ footer b{color:#fff;font-stretch:115%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media (prefers-reduced-motion:no-preference){.ruta.anda li::after{animation:traza .5s both cubic-bezier(.3,.6,.3,1)}.ruta.anda li:nth-child(2)::after{animation-delay:.4s}.ruta.anda li:nth-child(3)::after{animation-delay:.8s}@keyframes traza{from{transform:scale(0,1)}}}
 @media (max-width:560px) and (prefers-reduced-motion:no-preference){@keyframes traza{from{transform:scale(1,0)}}}
+@media (max-width:400px){.marca{font-size:15px;font-stretch:110%;gap:8px}nav .ancho{gap:8px}}
 @media (max-width:430px){nav .boton span{display:none}nav .boton{width:48px;padding:0}}
