@@ -143,6 +143,7 @@ nav .ancho{display:flex;align-items:center;gap:26px;height:62px}
 .ejemplo dd{font-size:clamp(32px,4vw,54px);font-weight:820;font-stretch:100%;letter-spacing:-.025em;line-height:1.05;white-space:nowrap}
 .ejemplo dt{color:#D3DDD3}
 .ejemplo>p{font-size:15px;color:#D3DDD3;max-width:92ch;margin-top:8px}
+.ejemplo>p.limite{font-size:18px;color:#F2F4EE;margin-block:16px}
 
 /* video */
 #video{background:var(--arena);padding-block:0;overflow:hidden}
@@ -152,14 +153,23 @@ nav .ancho{display:flex;align-items:center;gap:26px;height:62px}
 .telefono{margin-block:56px;border:10px solid var(--tinta);border-radius:42px;overflow:hidden;background:var(--tinta)}
 .telefono video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:var(--tinta);border-radius:30px}
 
+/* qué te llevás */
+#entrega{background:#fff}
+.idea{font-size:clamp(27px,3.9vw,56px);font-weight:300;font-stretch:112%;line-height:1.14;letter-spacing:-.02em;text-wrap:balance;margin-bottom:clamp(48px,6vw,84px)}
+#entrega h2{font-size:clamp(27px,2.8vw,38px)}
+.lleva{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.lleva img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin-bottom:18px}
+.lleva li:nth-child(2) img{object-position:50% 34%}
+.lleva p{margin-top:6px;color:#36454F}
+
 /* cómo */
 #como{overflow:hidden}
 #curvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #curvas path{fill:none;stroke:var(--curva);stroke-width:1.2;opacity:.26}
 #curvas path.m{stroke-width:2.2;opacity:.36}
 #como .ancho{position:relative}
-.ruta{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px}
-.ruta li{position:relative;padding:62px 28px 0 0}
+.ruta{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:48px}
+.ruta li{position:relative;padding:62px 24px 0 0}
 .ruta li::before{content:"";position:absolute;left:0;top:0;width:42px;height:42px;border-radius:9px;background:linear-gradient(var(--cruz),var(--cruz)) center/26px 7px no-repeat,linear-gradient(var(--cruz),var(--cruz)) center/7px 26px no-repeat,var(--tinta);z-index:1}
 .ruta li::after{content:"";position:absolute;left:42px;right:0;top:20px;height:2.5px;background:var(--tinta);transform-origin:0 0}
 .ruta li:last-child::after{display:none}
@@ -184,7 +194,7 @@ footer{background:var(--tinta);color:#C9D1D3;padding:28px 0}
 footer .ancho{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 footer b{color:#fff;font-stretch:115%}
 
-@media (max-width:1000px){.mesa{grid-template-columns:1fr}.ejemplo dl{grid-template-columns:repeat(2,minmax(0,1fr))}.titulo{grid-template-columns:1fr}.pase{grid-template-columns:1fr}.pase .visor{order:-1;min-height:0;height:min(62vh,520px)}.dudas{grid-template-columns:1fr}.ruta{grid-template-columns:repeat(2,1fr);row-gap:36px}.ruta li:nth-child(2)::after{display:none}}
+@media (max-width:1000px){.mesa{grid-template-columns:1fr}.ejemplo dl{grid-template-columns:repeat(2,minmax(0,1fr))}.titulo{grid-template-columns:1fr}.pase{grid-template-columns:1fr}.pase .visor{order:-1;min-height:0;height:min(62vh,520px)}.dudas{grid-template-columns:1fr}.ruta{grid-template-columns:repeat(2,1fr);row-gap:36px}.ruta li:nth-child(even)::after{display:none}}
 .abrir-menu{display:none;flex:none;width:44px;height:44px;place-items:center;border:1.5px solid var(--tinta);border-radius:10px;background:none;padding:0}
 .abrir-menu svg{width:24px;height:24px}
 .abrir-menu .cruz,.abrir-menu[aria-expanded=true] .ham{display:none}
@@ -219,16 +229,17 @@ footer b{color:#fff;font-stretch:115%}
   .telefono{max-width:320px;margin:32px auto 60px;width:100%}
   .pase .visor{box-shadow:5px 5px 0 var(--cruz)}
 }
+@media (max-width:700px){.lleva{grid-template-columns:1fr;gap:30px}}
 @media (max-width:560px){
   .ruta{grid-template-columns:1fr;gap:0}
   .ruta li{padding:0 0 30px 62px}
-  .ruta li::after,.ruta li:nth-child(2)::after{display:block;left:20px;right:auto;top:42px;bottom:0;width:2.5px;height:auto}
+  .ruta li::after,.ruta li:nth-child(even)::after{display:block;left:20px;right:auto;top:42px;bottom:0;width:2.5px;height:auto}
   .ruta li:last-child::after{display:none}
   .uso button{grid-template-columns:96px 1fr;gap:14px}.uso img{width:96px;height:72px}.uso a{margin-left:110px}
   details p{padding-right:20px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
-@media (prefers-reduced-motion:no-preference){.ruta.anda li::after{animation:traza .5s both cubic-bezier(.3,.6,.3,1)}.ruta.anda li:nth-child(2)::after{animation-delay:.4s}.ruta.anda li:nth-child(3)::after{animation-delay:.8s}@keyframes traza{from{transform:scale(0,1)}}}
+@media (prefers-reduced-motion:no-preference){.ruta.anda li::after{animation:traza .5s both cubic-bezier(.3,.6,.3,1)}.ruta.anda li:nth-child(2)::after{animation-delay:.4s}.ruta.anda li:nth-child(3)::after{animation-delay:.8s}.ruta.anda li:nth-child(4)::after{animation-delay:1.2s}@keyframes traza{from{transform:scale(0,1)}}}
 @media (max-width:560px) and (prefers-reduced-motion:no-preference){@keyframes traza{from{transform:scale(1,0)}}}
 @media (max-width:400px){.marca{font-size:15px;font-stretch:110%;gap:8px}nav .ancho{gap:8px}}
 @media (max-width:430px){nav .boton span{display:none}nav .boton{width:48px;padding:0}}

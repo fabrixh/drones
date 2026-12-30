@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#1D2B36">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231D2B36'/%3E%3Cpath d='M16 6v20M6 16h20' stroke='%23E8C21A' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=4">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -115,7 +115,7 @@
       <p class="pie" id="pie-plano">Corré la línea. En el relieve, azul es más bajo y blanco es más alto.</p>
     </div>
     <div class="aportes">
-      <h3>Mapa de detalle</h3><p>Cientos de fotos unidas en una sola, a escala. Sirve de base para láminas, distancias y superficies.</p>
+      <h3>Mapa de detalle</h3><p>Cientos de fotos unidas en una sola, a escala. Sirve de base para láminas y para estimar distancias y superficies.</p>
       <h3>Relieve y modelo 3D</h3><p>La forma del terreno, los desniveles y las construcciones, para mirar desde cualquier lado.</p>
       <h3>Muestras ubicadas</h3><p>Marcamos en el mapa dónde se tomó cada muestra de agua o suelo, con su foto y su resultado de laboratorio.</p>
       <h3>Antes y después</h3><p>Se repite el vuelo en otra fecha y se compara qué cambió.</p>
@@ -126,7 +126,8 @@
   <div class="ancho ejemplo">
     <h3>El ejemplo: el Tajamar, ciudad de La Rioja</h3>
     <dl><div><dd>165</dd><dt>fotos del vuelo</dt></div><div><dd>40 m</dd><dt>de altura</dt></div><div><dd>123 × 118 m</dd><dt>de terreno</dt></div><div><dd>3 cm</dd><dt>por píxel en el mapa</dt></div></dl>
-    <p>Está ubicado con el GPS del dron, así que puede estar corrido entre 1 y 1,5 m, y el relieve es preliminar. Para linderos, volúmenes o cotas hace falta sumar puntos medidos con un equipo de precisión.</p>
+    <p>Está ubicado con el GPS del dron, así que puede estar corrido entre 1 y 1,5 m, y el relieve es preliminar. Para volúmenes o cotas hace falta sumar puntos medidos con un equipo de precisión.</p>
+    <p class="limite"><b>Un relevamiento visual no es una mensura.</b> No define límites legales ni certifica superficies: eso lo hace un profesional habilitado.</p>
     <p>Vuelo de práctica del curso de RPAS, 1 de agosto de 2026. Imágenes cedidas por Diego Albornoz. Procesamiento: Fabricio Herrera, Cecilia Ortiz y Zahira Granillo.</p>
   </div>
 </section>
@@ -141,12 +142,25 @@
   </div>
 </section>
 
+<section id="entrega">
+  <div class="ancho">
+    <p class="idea">No se trata solamente de volar o filmar: se trata de generar valor a partir de una nueva perspectiva.</p>
+    <h2>Qué te llevás</h2>
+    <ul class="lleva">
+      <li><img src="fotos/uso-turismo.jpg" alt="" width="720" height="480" loading="lazy"><h3>Fotos y panorámicas</h3><p>El lugar desde el aire, listo para publicar o para recorrer en 360° con un link.</p></li>
+      <li><img src="video/portada.jpg" alt="" width="720" height="1280" loading="lazy"><h3>Video editado</h3><p>Una pieza corta con textos y música, pensada para lo que querés comunicar y para quién.</p></li>
+      <li><img src="tajamar/foto.webp" alt="" width="2086" height="2014" loading="lazy"><h3>Mapas y modelos 3D</h3><p>El terreno a escala y en relieve, con la precisión y los límites aclarados.</p></li>
+    </ul>
+  </div>
+</section>
+
 <section id="como">
   <svg id="curvas" aria-hidden="true" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice"></svg>
   <div class="ancho">
     <h2>Cómo trabajamos</h2>
     <ol class="ruta">
       <li><h3>Nos contás</h3><p>Dónde queda el lugar y para qué lo necesitás. Con un mensaje alcanza para empezar.</p></li>
+      <li><h3>Evaluamos</h3><p>Antes de volar revisamos permisos, clima, riesgos y la privacidad de quienes están cerca.</p></li>
       <li><h3>Volamos</h3><p>Para una panorámica, el dron saca unas 30 fotos desde un punto. Para un mapa, recorre el terreno en franjas.</p></li>
       <li><h3>Armamos el material</h3><p>Unimos las fotos en el recorrido o en el mapa y marcamos lo que haga falta.</p></li>
       <li><h3>Lo usás</h3><p>El recorrido se comparte con un link. Los mapas y las figuras van a tu informe.</p></li>
@@ -165,7 +179,7 @@
 
 <section id="contacto">
   <div class="ancho">
-    <h2>Contanos qué lugar querés mostrar o medir</h2>
+    <h2>Contanos qué lugar querés mostrar o relevar</h2>
     <a class="numero" data-wa="Hola, quiero hacer una consulta por un lugar. Queda en: " href="https://wa.me/5493804985423"><svg><use href="#wa"/></svg>380 498-5423</a>
     <p>Escribinos por WhatsApp con la ubicación y te respondemos por ahí.</p>
   </div>
