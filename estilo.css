@@ -199,7 +199,7 @@ footer b{color:#fff;font-stretch:115%}
 .abrir-menu svg{width:24px;height:24px}
 .abrir-menu .cruz,.abrir-menu[aria-expanded=true] .ham{display:none}
 .abrir-menu[aria-expanded=true] .cruz{display:inline}
-@media (max-width:940px){
+@media (max-width:1139px){
   nav .boton{margin-left:auto}
   nav .ancho{gap:12px}
   .abrir-menu{display:grid}
