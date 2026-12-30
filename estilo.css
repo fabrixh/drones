@@ -155,8 +155,7 @@ nav .ancho{display:flex;align-items:center;gap:26px;height:62px}
 
 /* qué te llevás */
 #entrega{background:#fff}
-.idea{font-size:clamp(27px,3.9vw,56px);font-weight:300;font-stretch:112%;line-height:1.14;letter-spacing:-.02em;text-wrap:balance;margin-bottom:clamp(48px,6vw,84px)}
-#entrega h2{font-size:clamp(27px,2.8vw,38px)}
+.idea{font-size:clamp(27px,3.9vw,56px);font-weight:300;font-stretch:112%;line-height:1.14;letter-spacing:-.02em;text-wrap:balance;margin-top:clamp(52px,6vw,88px)}
 .lleva{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .lleva img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin-bottom:18px}
 .lleva li:nth-child(2) img{object-position:50% 34%}
